@@ -1,0 +1,16 @@
+docker run -d \
+  --name kde-desktop \
+  --privileged \
+  --network host \
+  --ipc=host \
+  -v "$PWD/entrypoint.sh:/entrypoint.sh:ro" \
+  -v /run/udev:/run/udev:ro \
+  --device /dev/dri \
+  --device /dev/snd \
+  --device /dev/tty0 \
+  --device /dev/tty7 \
+  -e DISPLAY=:0 \
+  -e VT=7 \
+  -e USER_NAME=jile1997 \
+  -e USER_PASS=123456 \
+  kde-desktop:latest
